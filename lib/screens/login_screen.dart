@@ -1,59 +1,165 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<StatefulWidget> createState() {
+    return _logInScreen();
+  }
+}
+
+class _logInScreen extends State<LoginScreen>{
+
+  bool showPassword = true;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: logInAppBar(),
-      body: logInBody(),
-    );
-  }
-
-  // here start app bar functionality
-  AppBar logInAppBar(){
-    return AppBar(
-      backgroundColor: Color(0xffFAF8FE),
-      title: Center(
-        child: Text("Flutter", style: TextStyle(fontSize: 20, color: Color(0xff191B24), fontWeight: FontWeight(600)),),
-      ),
-    );
-  }
-
-  Widget logInBody(){
-    return Center(
-      child: Container(
-        width: double.infinity,
-        height: double.infinity,
-        color: Color(0xffF8FAFC),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Column(
-              children: [
-                Text(
-                  "Welcome Back 👋",
+      backgroundColor: Color(0XFFF8FAFC),
+      body: SafeArea(
+        child: Container(
+          padding: const EdgeInsets.all(8),
+          width: double.infinity,
+          child: Column(
+            crossAxisAlignment: .center,
+            children: [
+              Spacer(
+                flex: 1,
+              ),
+              Text(
+                "Welcome Back 👋",
+                style: TextStyle(
+                  fontWeight: FontWeight(600),
+                  color: Colors.black,
+                  fontSize: 25
+                ),
+              ),
+              const SizedBox(
+                height: 3,
+              ),
+              Text(
+                "Sign in to continue your Flutter journey.",
+                style: TextStyle(
+                  color: Colors.black54,
+                  fontSize: 17
+                ),
+              ),
+              const SizedBox(
+                height: 35,
+              ),
+              Card(
+                color: Colors.white,
+                elevation: 2,
+                child: TextFormField(
+                  keyboardType: TextInputType.emailAddress,
+                  onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
                   style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight(600),
-                    color: Color(0xff191B24)
+                    fontSize: 18,
+                    color: Colors.black
+                  ),
+                  decoration: InputDecoration(
+                    //for increasing the size of textFormField
+                    contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                      borderSide: BorderSide.none,
+                    ),
+                    hint: Text("Email Address", style: TextStyle(
+                      color: Colors.grey.shade600,
+                      fontWeight: FontWeight(400),
+                      fontSize: 16
+                    ),
+                    ),
+                    prefixIcon: Icon(Icons.email),
+                    prefixIconColor: Colors.grey.shade600,
+                    focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                        borderSide: BorderSide(
+                            color: Colors.blue,
+                            width: 1,
+                            strokeAlign: BorderSide.strokeAlignOutside
+                        )
+                    ),
                   ),
                 ),
-                SizedBox(
-                  height: 5,
-                ),
-                Text(
-                  "Sign in to continue your Flutter journey.",
+              ),
+              
+              const SizedBox(
+                height: 10,
+              ),
+              
+              Card(
+                color: Colors.white,
+                elevation: 2,
+                child: TextFormField(
+                  obscureText: showPassword,
+                  keyboardType: TextInputType.text,
+                  onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
                   style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey.shade500,
-                )
+                      fontSize: 18,
+                      color: Colors.black
+                  ),
+                  decoration: InputDecoration(
+                    //for increasing the size of textFormField
+                    contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                      borderSide: BorderSide.none,
+                    ),
+                    hint: Text("Password", style: TextStyle(
+                        color: Colors.grey.shade600,
+                        fontWeight: FontWeight(400),
+                        fontSize: 16
+                    ),
+                    ),
+                    prefixIcon: Icon(Icons.lock),
+                    prefixIconColor: Colors.grey.shade600,
+                    suffixIcon: IconButton(onPressed: () {
+                      setState(() {
+                        showPassword = !showPassword;
+                      });
+                    },
+                    icon: showPassword ? Icon(CupertinoIcons.eye_slash_fill) : Icon(CupertinoIcons.eye_fill),
+                    ),
+                    suffixIconColor: Colors.grey.shade500,
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                      borderSide: BorderSide(
+                        color: Colors.blue,
+                        width: 1,
+                        strokeAlign: BorderSide.strokeAlignOutside
+                      )
+                    ),
+                  ),
                 ),
-              ],
-            )
-          ],
+              ),
+
+              Row(
+                children: [
+                  Spacer(
+                    flex: 1,
+                  ),
+                  TextButton(
+                    onPressed: () {},
+                    style: ButtonStyle(
+                      textStyle: WidgetStateTextStyle.resolveWith((states) {
+                        return TextStyle(
+                          decorationThickness: 2,
+                          fontWeight: FontWeight(600),
+                          decoration: states.contains(WidgetState.hovered)
+                            ? TextDecoration.underline : TextDecoration.none,
+                        );
+                      },),
+                      foregroundColor: WidgetStatePropertyAll(CupertinoColors.systemBlue),
+                    ),
+                    child: const Text("Forgot Password?"),
+                  )
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

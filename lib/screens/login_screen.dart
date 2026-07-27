@@ -52,6 +52,7 @@ class _logInScreen extends State<LoginScreen>{
               Card(
                 color: Colors.white,
                 elevation: 2,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(25)),
                 child: TextFormField(
                   keyboardType: TextInputType.emailAddress,
                   onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
@@ -63,7 +64,7 @@ class _logInScreen extends State<LoginScreen>{
                     //for increasing the size of textFormField
                     contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(25),
                       borderSide: BorderSide.none,
                     ),
                     hint: Text("Email Address", style: TextStyle(
@@ -75,7 +76,7 @@ class _logInScreen extends State<LoginScreen>{
                     prefixIcon: Icon(Icons.email),
                     prefixIconColor: Colors.grey.shade600,
                     focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(15),
+                        borderRadius: BorderRadius.circular(25),
                         borderSide: BorderSide(
                             color: Colors.blue,
                             width: 1,
@@ -93,6 +94,7 @@ class _logInScreen extends State<LoginScreen>{
               Card(
                 color: Colors.white,
                 elevation: 2,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(25)),
                 child: TextFormField(
                   obscureText: showPassword,
                   keyboardType: TextInputType.text,
@@ -105,7 +107,7 @@ class _logInScreen extends State<LoginScreen>{
                     //for increasing the size of textFormField
                     contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(25),
                       borderSide: BorderSide.none,
                     ),
                     hint: Text("Password", style: TextStyle(
@@ -125,7 +127,7 @@ class _logInScreen extends State<LoginScreen>{
                     ),
                     suffixIconColor: Colors.grey.shade500,
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(25),
                       borderSide: BorderSide(
                         color: Colors.blue,
                         width: 1,
@@ -157,6 +159,28 @@ class _logInScreen extends State<LoginScreen>{
                     child: const Text("Forgot Password?"),
                   )
                 ],
+              ),
+
+              const SizedBox(
+                height: 10,
+              ),
+              
+              ElevatedButton(onPressed: (){},
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: Size.fromHeight(53),
+                    backgroundColor: WidgetStateColor.resolveWith((states) {
+                      return Color(
+                        states.contains(WidgetState.pressed) ?
+                            0XFF0717BA : 0XFF1E8CE6
+                      );
+                    },),
+                    foregroundColor: Colors.white,
+                    textStyle: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight(600)
+                    ),
+                  ),
+                  child: Text("Sign In")
               ),
             ],
           ),

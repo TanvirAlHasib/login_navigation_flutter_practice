@@ -86,11 +86,11 @@ class _logInScreen extends State<LoginScreen>{
                   ),
                 ),
               ),
-              
+
               const SizedBox(
                 height: 10,
               ),
-              
+
               Card(
                 color: Colors.white,
                 elevation: 2,
@@ -164,7 +164,7 @@ class _logInScreen extends State<LoginScreen>{
               const SizedBox(
                 height: 10,
               ),
-              
+
               ElevatedButton(onPressed: (){},
                   style: ElevatedButton.styleFrom(
                     minimumSize: Size.fromHeight(53),
@@ -181,6 +181,106 @@ class _logInScreen extends State<LoginScreen>{
                     ),
                   ),
                   child: Text("Sign In")
+              ),
+
+              const SizedBox(
+                height: 37,
+              ),
+
+              Row(
+                children: [
+                  Expanded(child: Divider(
+                    thickness: 0.8,
+                    color: Colors.grey.shade300,
+                  )
+                  ),
+                  SizedBox(
+                    width: 7,
+                  ),
+                  Text("OR CONTINUE WITH", style: TextStyle(
+                    color: Colors.grey.shade400,
+                    fontSize: 12,
+                    fontWeight: FontWeight(500)
+                  ),
+                  ),
+                  SizedBox(
+                    width: 7,
+                  ),
+                  Expanded(child: Divider(
+                    thickness: 0.8,
+                    color: Colors.grey.shade300,
+                  )
+                  ),
+                ],
+              ),
+
+              const SizedBox(
+                height: 37,
+              ),
+
+              Row(
+                mainAxisAlignment: .center,
+                spacing: 15,
+                children: [
+                  Card(
+                    color: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(25)),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: CircleAvatar(
+                        backgroundColor: Colors.white,
+                        radius: 10,
+                        backgroundImage: AssetImage("lib/assets/images/google_logo.png"),
+
+                      ),
+                    ),
+                  ),
+                  Card(
+                    color: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(25)),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: CircleAvatar(
+                        backgroundColor: Colors.white,
+                        radius: 10,
+                        backgroundImage: AssetImage("lib/assets/images/apple_logo.png"),
+                      ),
+                    ),
+                  )
+                ],
+              ),
+
+              const SizedBox(
+                height: 37,
+              ),
+
+              Row(
+                mainAxisAlignment: .center,
+                children: [
+                  Text("Don't have an account?", style: TextStyle(
+                    color: Colors.black54,
+                  ),
+                  ),
+                  TextButton(
+                    onPressed: (){},
+                    style: ButtonStyle(
+                      foregroundColor: WidgetStatePropertyAll(CupertinoColors.activeBlue),
+                      textStyle: WidgetStateTextStyle.resolveWith((states) {
+                        return TextStyle(
+                          fontWeight: FontWeight(600),
+                          decorationThickness: 2,
+                          decoration: states.contains(WidgetState.pressed) ?
+                              TextDecoration.underline : TextDecoration.none,
+                        );
+                      },)
+                    ),
+                    child: Text("Sign Up"),
+                  )
+                ],
+              ),
+
+              const SizedBox(
+                height: 40,
               ),
             ],
           ),

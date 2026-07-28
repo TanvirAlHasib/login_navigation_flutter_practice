@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:login_navigation_practice/utils/toast.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -208,6 +209,7 @@ class _logInScreen extends State<LoginScreen>{
                   ElevatedButton(onPressed: (){
                     if(_formKey.currentState!.validate()){
                       context.goNamed("home");
+                      Toast(text: "login successful!!").show(context);
                     }
                   },
                       style: ElevatedButton.styleFrom(

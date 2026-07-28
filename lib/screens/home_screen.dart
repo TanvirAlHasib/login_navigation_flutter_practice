@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class MyHomePage extends StatelessWidget{
   // dummy data for list view builder
@@ -145,22 +146,23 @@ class MyHomePage extends StatelessWidget{
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: MyAppBar(),
+      appBar: MyAppBar(context),
       body: Body(),
     );
   }
 
   //app bar start here
-  AppBar MyAppBar(){
+  AppBar MyAppBar(BuildContext context){
     return AppBar(
       backgroundColor: Colors.grey.shade200,
       centerTitle: true,
-      leading: TextButton(onPressed: (){}, child: Text("Edit", style: TextStyle(
-          color: Colors.blue,
-          fontSize: 16,
-          fontWeight: FontWeight(300)
-      ),
-      )
+      leading: IconButton(onPressed: (){
+        context.go("/");
+      },
+        icon: Icon(CupertinoIcons.left_chevron),
+        style: ButtonStyle(
+          iconColor: WidgetStatePropertyAll<Color>(Colors.blue),
+        ),
       ),
       title: const Text("Chats", style: TextStyle(
           fontSize: 20

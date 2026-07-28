@@ -1,0 +1,19 @@
+import 'package:go_router/go_router.dart';
+import 'package:login_navigation_practice/screens/home_screen.dart';
+import 'package:login_navigation_practice/screens/login_screen.dart';
+
+final GoRouter appRoute = GoRouter(
+  initialLocation: "/",
+    routes: [
+      GoRoute(
+        path: "/",
+        builder: (context, state) {
+          return const LoginScreen();
+        },
+      ),
+      GoRoute(
+        path: "/home",
+        builder: (context, state) => MyHomePage(),
+      )
+    ],
+);

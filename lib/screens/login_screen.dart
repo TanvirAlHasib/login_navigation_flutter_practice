@@ -19,6 +19,13 @@ class _logInScreen extends State<LoginScreen>{
   final TextEditingController passController = TextEditingController();
 
   @override
+  void dispose() {
+    super.dispose();
+    emailController.dispose();
+    passController.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0XFFF8FAFC),

@@ -156,13 +156,16 @@ class MyHomePage extends StatelessWidget{
     return AppBar(
       backgroundColor: Colors.grey.shade200,
       centerTitle: true,
-      leading: IconButton(onPressed: (){
-        context.go("/");
-      },
-        icon: Icon(CupertinoIcons.left_chevron),
+      leading: TextButton(onPressed: (){},
         style: ButtonStyle(
-          iconColor: WidgetStatePropertyAll<Color>(Colors.blue),
+          foregroundColor: WidgetStatePropertyAll(Colors.blue),
+          textStyle: WidgetStateTextStyle.resolveWith((states) {
+            return TextStyle(
+              fontSize: 16
+            );
+          },)
         ),
+        child: Text("Edit"),
       ),
       title: const Text("Chats", style: TextStyle(
           fontSize: 20

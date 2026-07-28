@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -198,7 +199,9 @@ class _logInScreen extends State<LoginScreen>{
                   ),
 
                   ElevatedButton(onPressed: (){
-                    _formKey.currentState!.validate();
+                    if(_formKey.currentState!.validate()){
+                      context.go("/home");
+                    }
                   },
                       style: ElevatedButton.styleFrom(
                         minimumSize: Size.fromHeight(53),

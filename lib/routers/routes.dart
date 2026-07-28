@@ -7,12 +7,14 @@ final GoRouter appRoute = GoRouter(
     routes: [
       GoRoute(
         path: "/",
+        name: "login",
         builder: (context, state) {
           return const LoginScreen();
         },
       ),
       GoRoute(
         path: "/home",
+        name: "home",
         builder: (context, state) => MyHomePage(),
       )
     ],

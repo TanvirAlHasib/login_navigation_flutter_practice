@@ -207,7 +207,7 @@ class _logInScreen extends State<LoginScreen>{
 
                   ElevatedButton(onPressed: (){
                     if(_formKey.currentState!.validate()){
-                      context.go("/home");
+                      context.goNamed("home");
                     }
                   },
                       style: ElevatedButton.styleFrom(

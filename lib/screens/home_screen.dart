@@ -145,7 +145,7 @@ class MyHomePage extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+
       appBar: MyAppBar(context),
       drawer: MyDrawer(context),
       body: Body(),
@@ -155,7 +155,7 @@ class MyHomePage extends StatelessWidget{
   //app bar start here
   AppBar MyAppBar(BuildContext context){
     return AppBar(
-      backgroundColor: Colors.grey.shade200,
+      elevation: 3,
       leading: Builder(builder: (context) {
         return IconButton(onPressed: () {
           Scaffold.of(context).openDrawer();
@@ -165,7 +165,8 @@ class MyHomePage extends StatelessWidget{
       centerTitle: true,
       title: const Text("Chats", style: TextStyle(
           fontSize: 20
-      ),),
+      ),
+      ),
       actions: [
         InkWell(
             onTap: (){},

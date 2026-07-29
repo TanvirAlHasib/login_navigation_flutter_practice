@@ -29,7 +29,6 @@ class _logInScreen extends State<LoginScreen>{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0XFFF8FAFC),
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -47,7 +46,6 @@ class _logInScreen extends State<LoginScreen>{
                     "Welcome Back 👋",
                     style: TextStyle(
                       fontWeight: FontWeight(600),
-                      color: Colors.black,
                       fontSize: 25
                     ),
                   ),
@@ -57,8 +55,8 @@ class _logInScreen extends State<LoginScreen>{
                   Text(
                     "Sign in to continue your Flutter journey.",
                     style: TextStyle(
-                      color: Colors.black54,
-                      fontSize: 17
+                      fontSize: 17,
+                      color: Colors.grey.shade700,
                     ),
                   ),
                   const SizedBox(
@@ -237,7 +235,6 @@ class _logInScreen extends State<LoginScreen>{
                     children: [
                       Expanded(child: Divider(
                         thickness: 0.8,
-                        color: Colors.grey.shade300,
                       )
                       ),
                       SizedBox(
@@ -254,7 +251,6 @@ class _logInScreen extends State<LoginScreen>{
                       ),
                       Expanded(child: Divider(
                         thickness: 0.8,
-                        color: Colors.grey.shade300,
                       )
                       ),
                     ],
@@ -303,7 +299,7 @@ class _logInScreen extends State<LoginScreen>{
                     mainAxisAlignment: .center,
                     children: [
                       Text("Don't have an account?", style: TextStyle(
-                        color: Colors.black54,
+                        color: Colors.grey.shade700,
                       ),
                       ),
                       TextButton(

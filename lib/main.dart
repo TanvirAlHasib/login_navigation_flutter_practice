@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:login_navigation_practice/routers/routes.dart';
-import 'package:login_navigation_practice/screens/login_screen.dart';
+import 'package:login_navigation_practice/utils/custom_theme.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(create: (context) => CustomTheme(),
+      child: const MyApp(),
+    )
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -15,6 +20,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'Log in screen',
+      themeMode: context.watch<CustomTheme>().theme ? ThemeMode.dark : ThemeMode.light,
+      darkTheme: ThemeData.dark(),
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),

@@ -147,6 +147,102 @@ class MyHomePage extends StatelessWidget{
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: MyAppBar(context),
+      drawer: Drawer(
+        backgroundColor: Colors.white,
+        child: ListView(
+          // to remove the top padding, make it full screen
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              decoration: BoxDecoration(
+                color: Colors.blue,
+              ),
+                child: Column(
+                  crossAxisAlignment: .center,
+                  mainAxisAlignment: .center,
+                  children: [
+                    CircleAvatar(
+                      radius: 40,
+                      backgroundColor: Colors.white,
+                      child: Image.asset("lib/assets/images/google_logo.png"),
+                    ),
+                    const SizedBox(
+                      height: 5,
+                    ),
+                    Text("hasib@gmail.com", style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight(600),
+                      fontSize: 17
+                    ),
+                    )
+                  ],
+                )
+            ),
+            ListTile(
+              onTap: () => Navigator.pop(context),
+              leading: Icon(Icons.person, color: Colors.black, size: 30,),
+              title: Text("Profile",),
+              titleTextStyle: TextStyle(
+                color: Colors.black87,
+                fontSize: 17,
+                fontWeight: FontWeight(600)
+              ),
+            ),
+            ListTile(
+              onTap: () => Navigator.pop(context),
+              leading: Icon(Icons.search_rounded, color: Colors.black, size: 30,),
+              title: Text("Explore",),
+              titleTextStyle: TextStyle(
+                  color: Colors.black87,
+                  fontSize: 17,
+                fontWeight: FontWeight(600)
+              ),
+            ),
+            ListTile(
+              onTap: () => Navigator.pop(context),
+              leading: Icon(Icons.insert_invitation, color: Colors.black, size: 30,),
+              title: Text("Invite Friends",),
+              titleTextStyle: TextStyle(
+                  color: Colors.black87,
+                  fontSize: 17,
+                  fontWeight: FontWeight(600)
+              ),
+            ),
+            ListTile(
+              onTap: () => Navigator.pop(context),
+              leading: Icon(Icons.settings, color: Colors.black, size: 30,),
+              title: Text("Settings",),
+              titleTextStyle: TextStyle(
+                  color: Colors.black87,
+                  fontSize: 17,
+                  fontWeight: FontWeight(600)
+              ),
+            ),
+            ListTile(
+              onTap: () => Navigator.pop(context),
+              leading: Icon(Icons.info_outlined, color: Colors.black, size: 30,),
+              title: Text("About",),
+              titleTextStyle: TextStyle(
+                  color: Colors.black87,
+                  fontSize: 17,
+                  fontWeight: FontWeight(600)
+              ),
+            ),
+            ListTile(
+              onTap: () {
+                context.goNamed("login");
+              },
+              leading: Icon(Icons.logout_outlined, color: Colors.black, size: 30,),
+              title: Text("Log Out",),
+              titleTextStyle: TextStyle(
+                  color: Colors.black87,
+                  fontSize: 17,
+                  fontWeight: FontWeight(600)
+              ),
+            ),
+          ],
+        ),
+      ),
       body: Body(),
     );
   }
@@ -156,17 +252,6 @@ class MyHomePage extends StatelessWidget{
     return AppBar(
       backgroundColor: Colors.grey.shade200,
       centerTitle: true,
-      leading: TextButton(onPressed: (){},
-        style: ButtonStyle(
-          foregroundColor: WidgetStatePropertyAll(Colors.blue),
-          textStyle: WidgetStateTextStyle.resolveWith((states) {
-            return TextStyle(
-              fontSize: 16
-            );
-          },)
-        ),
-        child: Text("Edit"),
-      ),
       title: const Text("Chats", style: TextStyle(
           fontSize: 20
       ),),

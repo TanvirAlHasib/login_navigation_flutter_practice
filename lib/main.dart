@@ -5,7 +5,10 @@ import 'package:provider/provider.dart';
 
 void main() {
   runApp(
-    ChangeNotifierProvider(create: (context) => CustomTheme(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => CustomTheme(),),
+      ],
       child: const MyApp(),
     )
   );

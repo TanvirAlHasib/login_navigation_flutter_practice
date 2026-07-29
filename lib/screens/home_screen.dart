@@ -239,7 +239,10 @@ class MyHomePage extends StatelessWidget{
             ),
           ),
           ListTile(
-            onTap: () => Navigator.pop(context),
+            onTap: () {
+              context.pushNamed("setting");
+              Navigator.pop(context);
+            },
             leading: Icon(Icons.settings, color: Colors.black, size: 30,),
             title: Text("Settings",),
             titleTextStyle: TextStyle(

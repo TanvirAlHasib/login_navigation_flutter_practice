@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:login_navigation_practice/screens/home_screen.dart';
 import 'package:login_navigation_practice/screens/login_screen.dart';
+import 'package:login_navigation_practice/screens/settings.dart';
 
 final GoRouter appRoute = GoRouter(
   initialLocation: "/",
@@ -16,6 +17,11 @@ final GoRouter appRoute = GoRouter(
         path: "/home",
         name: "home",
         builder: (context, state) => MyHomePage(),
-      )
+      ),
+      GoRoute(
+        path: "/settings",
+        name: "setting",
+        builder: (context, state) => Settings(),
+      ),
     ],
 );

@@ -251,6 +251,12 @@ class MyHomePage extends StatelessWidget{
   AppBar MyAppBar(BuildContext context){
     return AppBar(
       backgroundColor: Colors.grey.shade200,
+      leading: Builder(builder: (context) {
+        return IconButton(onPressed: () {
+          Scaffold.of(context).openDrawer();
+        }, icon: const Icon(Icons.menu_rounded, color: Colors.blue,)
+        );
+      },),
       centerTitle: true,
       title: const Text("Chats", style: TextStyle(
           fontSize: 20

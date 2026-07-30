@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:login_navigation_practice/routers/routes.dart';
+import 'package:login_navigation_practice/themes/light_theme.dart';
 import 'package:login_navigation_practice/utils/custom_theme.dart';
 import 'package:provider/provider.dart';
 
@@ -25,9 +26,7 @@ class MyApp extends StatelessWidget {
       title: 'Log in screen',
       themeMode: context.watch<CustomTheme>().theme ? ThemeMode.dark : ThemeMode.light,
       darkTheme: ThemeData.dark(),
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: LightTheme().lightTheme,
       routerConfig: appRoute,
     );
   }

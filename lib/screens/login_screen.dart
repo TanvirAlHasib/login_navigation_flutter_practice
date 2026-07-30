@@ -63,7 +63,7 @@ class _logInScreen extends State<LoginScreen>{
                     height: 35,
                   ),
                   Card(
-                    color: Colors.white,
+                    color: Theme.of(context).cardColor,
                     elevation: 2,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(25)),
                     child: TextFormField(
@@ -72,7 +72,6 @@ class _logInScreen extends State<LoginScreen>{
                       onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
                       style: TextStyle(
                         fontSize: 18,
-                        color: Colors.black
                       ),
                       decoration: InputDecoration(
                         //for increasing the size of textFormField
@@ -118,7 +117,7 @@ class _logInScreen extends State<LoginScreen>{
                   ),
 
                   Card(
-                    color: Colors.white,
+                    color: Theme.of(context).cardColor,
                     elevation: 2,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(25)),
                     child: TextFormField(
@@ -128,7 +127,6 @@ class _logInScreen extends State<LoginScreen>{
                       onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
                       style: TextStyle(
                           fontSize: 18,
-                          color: Colors.black
                       ),
                       decoration: InputDecoration(
                         //for increasing the size of textFormField

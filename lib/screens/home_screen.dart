@@ -145,7 +145,6 @@ class MyHomePage extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       appBar: MyAppBar(context),
       drawer: MyDrawer(context),
       body: Body(),
@@ -179,7 +178,6 @@ class MyHomePage extends StatelessWidget{
   //drawe part starts here
   Widget MyDrawer(BuildContext context){
     return Drawer(
-      backgroundColor: Colors.white,
       child: ListView(
         // to remove the top padding, make it full screen
         padding: EdgeInsets.zero,
@@ -194,7 +192,7 @@ class MyHomePage extends StatelessWidget{
                 children: [
                   CircleAvatar(
                     radius: 40,
-                    backgroundColor: Colors.white,
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                     child: Image.asset("lib/assets/images/google_logo.png"),
                   ),
                   const SizedBox(
@@ -211,68 +209,38 @@ class MyHomePage extends StatelessWidget{
           ),
           ListTile(
             onTap: () => Navigator.pop(context),
-            leading: Icon(Icons.person, color: Colors.black, size: 30,),
-            title: Text("Profile",),
-            titleTextStyle: TextStyle(
-                color: Colors.black87,
-                fontSize: 17,
-                fontWeight: FontWeight(600)
-            ),
+            leading: Icon(Icons.person, size: 30,),
+            title: Text("Profile", style: TextStyle(fontWeight: FontWeight(600), fontSize: 17),),
           ),
           ListTile(
             onTap: () => Navigator.pop(context),
-            leading: Icon(Icons.search_rounded, color: Colors.black, size: 30,),
-            title: Text("Explore",),
-            titleTextStyle: TextStyle(
-                color: Colors.black87,
-                fontSize: 17,
-                fontWeight: FontWeight(600)
-            ),
+            leading: Icon(Icons.search_rounded, size: 30,),
+            title: Text("Explore",style: TextStyle(fontWeight: FontWeight(600), fontSize: 17),),
           ),
           ListTile(
             onTap: () => Navigator.pop(context),
-            leading: Icon(Icons.insert_invitation, color: Colors.black, size: 30,),
-            title: Text("Invite Friends",),
-            titleTextStyle: TextStyle(
-                color: Colors.black87,
-                fontSize: 17,
-                fontWeight: FontWeight(600)
-            ),
+            leading: Icon(Icons.insert_invitation, size: 30,),
+            title: Text("Invite Friends", style: TextStyle(fontWeight: FontWeight(600), fontSize: 17),),
           ),
           ListTile(
             onTap: () {
               context.pushNamed("setting");
               Navigator.pop(context);
             },
-            leading: Icon(Icons.settings, color: Colors.black, size: 30,),
-            title: Text("Settings",),
-            titleTextStyle: TextStyle(
-                color: Colors.black87,
-                fontSize: 17,
-                fontWeight: FontWeight(600)
-            ),
+            leading: Icon(Icons.settings, size: 30,),
+            title: Text("Settings", style: TextStyle(fontWeight: FontWeight(600), fontSize: 17),),
           ),
           ListTile(
             onTap: () => Navigator.pop(context),
-            leading: Icon(Icons.info_outlined, color: Colors.black, size: 30,),
-            title: Text("About",),
-            titleTextStyle: TextStyle(
-                color: Colors.black87,
-                fontSize: 17,
-                fontWeight: FontWeight(600)
-            ),
+            leading: Icon(Icons.info_outlined, size: 30,),
+            title: Text("About", style: TextStyle(fontWeight: FontWeight(600), fontSize: 17),),
           ),
           ListTile(
             onTap: () {
               context.goNamed("login");
             },
-            leading: Icon(Icons.logout_outlined, color: Colors.black, size: 30,),
-            title: Text("Log Out",),
-            titleTextStyle: TextStyle(
-                color: Colors.black87,
-                fontSize: 17,
-                fontWeight: FontWeight(600)
-            ),
+            leading: Icon(Icons.logout_outlined, size: 30,),
+            title: Text("Log Out", style: TextStyle(fontWeight: FontWeight(600), fontSize: 17),),
           ),
         ],
       ),
